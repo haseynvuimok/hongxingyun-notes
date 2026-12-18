@@ -1,0 +1,23 @@
+# Mihomo / Clash Verge Rev 固定 AI 出口分流片段示例
+# 用法：将下方策略组与规则合并到你的覆写配置中，建议给 AI-Services 手动固定日本/美国/新加坡等干净原生节点，勿开自动负载均衡。
+
+proxy-groups:
+  - name: "AI-Services"
+    type: select
+    proxies:
+      - "日本原生节点（替换为实际节点名）"
+      - "美国原生节点（替换为实际节点名）"
+      - "新加坡节点（替换为实际节点名）"
+
+rules:
+  - DOMAIN-SUFFIX,anthropic.com,AI-Services
+  - DOMAIN-SUFFIX,claude.ai,AI-Services
+  - DOMAIN-SUFFIX,claude.com,AI-Services
+  - DOMAIN-SUFFIX,claudeusercontent.com,AI-Services
+  - DOMAIN-SUFFIX,openai.com,AI-Services
+  - DOMAIN-SUFFIX,chatgpt.com,AI-Services
+  - DOMAIN-SUFFIX,oaistatic.com,AI-Services
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI-Services
+  - DOMAIN-SUFFIX,gemini.google.com,AI-Services
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI-Services
+  - DOMAIN-SUFFIX,aistudio.google.com,AI-Services
